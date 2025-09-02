@@ -28,6 +28,17 @@ public class AlunoService {
                 .map(alunoMapper::toDTO);
     }
 
+    public Page<AlunoDTO> listaAlunos(int page, int size, String search) {
+        PageRequest pageable = PageRequest.of(page, size);
+        if (search == null || search.trim().isEmpty()) {
+            return alunoRep.findAll(pageable)
+                    .map(alunoMapper::toDTO);
+        } else {
+            return alunoRep.findByNomeContainingIgnoreCase(search.trim(), pageable)
+                    .map(alunoMapper::toDTO);
+        }
+    }
+
     public AlunoDTO alunoById(Integer id) {
         return alunoRep.findById(id)
                 .map(alunoMapper::toDTO)

@@ -29,6 +29,18 @@ public class CursoService {
     }
 
     @Transactional
+    public Page<CursoDTO> listaCurso(int page, int size, String search) {
+        PageRequest pageable = PageRequest.of(page, size);
+        if (search == null || search.trim().isEmpty()) {
+            return cursoRep.findAll(pageable)
+                          .map(curso -> cursoMapper.toDTO(curso));
+        } else {
+            return cursoRep.findByNomeCursoContainingIgnoreCase(search.trim(), pageable)
+                          .map(curso -> cursoMapper.toDTO(curso));
+        }
+    }
+
+    @Transactional
     public CursoDTO cursoById(Integer id) {
         return cursoRep.findById(id)
                       .map(cursoMapper::toDTO)

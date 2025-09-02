@@ -15,6 +15,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/alunos")
+@CrossOrigin(origins = "http://localhost:4200")
 @Tag(name = "Alunos", description = "Gerenciamento de alunos")
 public class AlunoResource {
 
@@ -25,8 +26,14 @@ public class AlunoResource {
     @Operation(summary = "Listar todos os alunos")
     public ResponseEntity<Page<AlunoDTO>> listaAlunos(
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-        Page<AlunoDTO> alunos = servico.listaAlunos(page, size);
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(required = false) String search) {
+        Page<AlunoDTO> alunos;
+        if (search != null && !search.trim().isEmpty()) {
+            alunos = servico.listaAlunos(page, size, search);
+        } else {
+            alunos = servico.listaAlunos(page, size);
+        }
         return ResponseEntity.status(HttpStatus.OK).body(alunos);
     }
 

@@ -19,7 +19,6 @@ import lombok.*;
 @Setter
 @ToString(exclude = "cursos")
 @EqualsAndHashCode(exclude = "cursos")
-@NoArgsConstructor
 @AllArgsConstructor
 @Entity
 public class Aluno implements Serializable{
